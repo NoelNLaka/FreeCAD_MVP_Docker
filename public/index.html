@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreeCAD BIM Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap"
+        rel="stylesheet">
+
+    <!-- Import Map for Three.js -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.8l8 4v8.4l-8 4-8-4V8.8l8-4z" />
+            </svg>
+            <span>BIM Generator</span>
+        </div>
+
+        <div class="nav-links" style="margin-bottom: 20px;">
+            <a href="/framing.html" style="color: var(--primary); text-decoration: none; font-size: 14px;">→ Switch to
+                Timber Frame (US)</a>
+        </div>
+
+        <div class="control-group">
+            <label>Length (mm) <span class="value-display" id="val-length">10000</span></label>
+            <input type="range" id="length" min="5000" max="20000" step="500" value="10000">
+        </div>
+
+        <div class="control-group">
+            <label>Width (mm) <span class="value-display" id="val-width">8000</span></label>
+            <input type="range" id="width" min="4000" max="15000" step="500" value="8000">
+        </div>
+
+        <div class="control-group">
+            <label>Wall Height (mm) <span class="value-display" id="val-height">3000</span></label>
+            <input type="range" id="height" min="2400" max="4500" step="100" value="3000">
+        </div>
+
+        <div class="control-group">
+            <label>Roof Angle (deg) <span class="value-display" id="val-angle">30</span></label>
+            <input type="range" id="angle" min="10" max="60" step="5" value="30">
+        </div>
+
+        <div class="control-group">
+            <label>Show / Hide</label>
+            <div class="toggles">
+                <label class="toggle-row">
+                    <input type="checkbox" id="vis-roof" checked> <span>Roof</span>
+                </label>
+                <label class="toggle-row">
+                    <input type="checkbox" id="vis-walls" checked> <span>Walls</span>
+                </label>
+                <label class="toggle-row">
+                    <input type="checkbox" id="vis-foundation" checked> <span>Foundation</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="button-group">
+            <button id="generate-btn" class="btn-generate">
+                <span>Generate Structure</span>
+            </button>
+            <button id="download-btn" class="btn-secondary" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download STL</span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="viewer-container">
+        <div id="canvas-container"></div>
+
+        <div class="loading-overlay" id="loader">
+            <div class="loader"></div>
+            <span>Generating Geometry...</span>
+        </div>
+
+        <div class="stats-panel">
+            <div class="stat-row">
+                <span>Triangles</span>
+                <span class="stat-value" id="stat-tris">0</span>
+            </div>
+            <div class="stat-row">
+                <span>File Size</span>
+                <span class="stat-value" id="stat-size">0 KB</span>
+            </div>
+            <div class="stat-row">
+                <span>Gen Time</span>
+                <span class="stat-value" id="stat-time">0 ms</span>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
